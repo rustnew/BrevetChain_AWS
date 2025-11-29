@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrevetChain - Plateforme de Dépôt de Brevets IA + Blockchain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+   <header id="header">
+    <div class="container header-content">
+        <div class="logo">
+            <div class="logo-img" style="background-image: url('logo.png');">
+                <!-- Votre logo sera affiché ici en arrière-plan -->
+            </div>
+            <div class="logo-text">BrevetChain</div>
+        </div>
+        <nav>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul id="navMenu">
+                <li><a href="#" id="navDashboard">Tableau de bord</a></li>
+                <li><a href="#" id="navRegister">Créer un compte</a></li>
+                <li><a href="#" id="navSubmit">Soumettre une idée</a></li>
+                <li><a href="#" id="navStatus">Vérifier un statut</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                <li><a href="#" data-section="register"><i class="fas fa-user-plus"></i> Créer un compte</a></li>
+                <li><a href="#" data-section="submit-idea"><i class="fas fa-lightbulb"></i> Soumettre une idée</a></li>
+                <li><a href="#" data-section="generate-summary"><i class="fas fa-file-alt"></i> Générer un résumé</a></li>
+                <li><a href="#" data-section="register-proof"><i class="fas fa-link"></i> Enregistrer une preuve</a></li>
+                <li><a href="#" data-section="certificate"><i class="fas fa-certificate"></i> Certificat</a></li>
+                <li><a href="#" data-section="status"><i class="fas fa-info-circle"></i> Vérifier un statut</a></li>
+                <li><a href="#" data-section="latest"><i class="fas fa-history"></i> Derniers éléments</a></li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="dashboard-section active">
+                <div class="section-header">
+                    <h2 class="section-title">Tableau de bord</h2>
+                    <button class="btn" id="refreshBtn"><i class="fas fa-sync-alt"></i> Actualiser</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-number" id="usersCount">0</div>
+                        <div class="stat-label">Utilisateurs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="stat-number" id="ideasCount">0</div>
+                        <div class="stat-label">Idées soumises</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="stat-number" id="summariesCount">0</div>
+                        <div class="stat-label">Résumés générés</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-link"></i></div>
+                        <div class="stat-number" id="proofsCount">0</div>
+                        <div class="stat-label">Preuves blockchain</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Activité récente</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityTable">
+                                <!-- Les données seront ajoutées dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <!-- Register User Section -->
+            <section id="register" class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">Créer un compte utilisateur</h2>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Informations utilisateur</h3>
+                    </div>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="full_name" class="form-label">Nom complet</label>
+                            <input type="text" id="full_name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Téléphone (optionnel)</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="country" class="form-label">Pays (optionnel)</label>
+                            <input type="text" id="country" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="wallet_address" class="form-label">Adresse wallet</label>
+                            <input type="text" id="wallet_address" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn">Créer le compte</button>
+                    </form>
+                </div>
+                <div class="card mt-3" id="registerResultCard" style="display: none;">
+                    <div class="card-header">
+                        <h3 class="card-title">Résultat</h3>
+                    </div>
+                    <div id="registerResult"></div>
+                </div>
+            </section>
+            <!-- Submit Idea Section -->
+            <section id="submit-idea" class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">Soumettre une idée</h2>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Nouvelle idée</h3>
+                    </div>
+                    <form id="submitIdeaForm">
+                        <div class="form-group">
+                            <label for="user_id" class="form-label">ID Utilisateur (laisser vide pour utiliser le dernier)</label>
+                            <input type="text" id="user_id" class="form-control" placeholder="Ex: 80b53706-c788-428e-b26a-50f68ef9c5dd">
+                        </div>
+                        <div class="form-group">
+                            <label for="raw_idea" class="form-label">Description de l'idée</label>
+                            <textarea id="raw_idea" class="form-control" required placeholder="Décrivez votre invention en détail..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">Soumettre l'idée</button>
+                    </form>
+                </div>
+                <div class="card mt-3" id="submitIdeaResultCard" style="display: none;">
+                    <div class="card-header">
+                        <h3 class="card-title">Résultat</h3>
+                    </div>
+                    <div id="submitIdeaResult"></div>
+                </div>
+            </section>
+            <!-- Generate Summary Section -->
+            <section id="generate-summary" class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">Générer un résumé IA</h2>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Génération de résumé</h3>
+                    </div>
+                    <form id="generateSummaryForm">
+                        <div class="form-group">
+                            <label for="idea_id" class="form-label">ID de l'idée (ou "latest" pour la dernière)</label>
+                            <input type="text" id="idea_id" class="form-control" value="latest">
+                        </div>
+                        <button type="submit" class="btn">Générer le résumé</button>
+                    </form>
+                </div>
+                <div class="card mt-3" id="generateSummaryResultCard" style="display: none;">
+                    <div class="card-header">
+                        <h3 class="card-title">Résultat</h3>
+                    </div>
+                    <div id="generateSummaryResult"></div>
+                </div>
+            </section>
+            <!-- Register Proof Section -->
+            <section id="register-proof" class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">Enregistrer une preuve blockchain</h2>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Enregistrement sur Hedera</h3>
+                    </div>
+                    <form id="registerProofForm">
+                        <div class="form-group">
+                            <label for="summary_id" class="form-label">ID du résumé (ou "latest" pour le dernier)</label>
+                            <input type="text" id="summary_id" class="form-control" value="latest">
+                        </div>
+                        <button type="submit" class="btn">Enregistrer la preuve</button>
+                    </form>
+                </div>
+                <div class="card mt-3" id="registerProofResultCard" style="display: none;">
+                    <div class="card-header">
+                        <h3 class="card-title">Résultat</h3>
+                    </div>
+                    <div id="registerProofResult"></div>
+                </div>
+            </section>
+            <!-- Certificate Section -->
+            <section id="certificate" class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">Certificat de preuve</h2>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Obtenir un certificat</h3>
+                    </div>
+                    <form id="certificateForm">
+                        <div class="form-group">
+                            <label for="cert_summary_id" class="form-label">ID du résumé (ou "latest" pour le dernier)</label>
+                            <input type="text" id="cert_summary_id" class="form-control" value="latest">
+                        </div>
+                        <button type="submit" class="btn">Obtenir le certificat</button>
+                    </form>
+                </div>
+                <div class="card mt-3" id="certificateResultCard" style="display: none;">
+                    <div class="card-header">
+                        <h3 class="card-title">Certificat</h3>
+                    </div>
+                    <div id="certificateResult"></div>
+                </div>
+            </section>
+            <!-- Status Section -->
+            <section id="status" class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">Vérifier le statut</h2>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Statut d'une idée</h3>
+                    </div>
+                    <form id="statusForm">
+                        <div class="form-group">
+                            <label for="status_idea_id" class="form-label">ID de l'idée (ou "latest" pour la dernière)</label>
+                            <input type="text" id="status_idea_id" class="form-control" value="latest">
+                        </div>
+                        <button type="submit" class="btn">Vérifier le statut</button>
+                    </form>
+                </div>
+                <div class="card mt-3" id="statusResultCard" style="display: none;">
+                    <div class="card-header">
+                        <h3 class="card-title">Statut</h3>
+                    </div>
+                    <div id="statusResult"></div>
+                </div>
+            </section>
+            <!-- Latest Section -->
+            <section id="latest" class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">Derniers éléments</h2>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Dernier utilisateur</h3>
+                    </div>
+                    <div class="text-center mt-2 mb-3">
+                        <button class="btn" id="getLatestUserBtn">Récupérer le dernier utilisateur</button>
+                    </div>
+                    <div id="latestUserResult"></div>
+                </div>
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h3 class="card-title">Dernière idée</h3>
+                    </div>
+                    <div class="text-center mt-2 mb-3">
+                        <button class="btn" id="getLatestIdeaBtn">Récupérer la dernière idée</button>
+                    </div>
+                    <div id="latestIdeaResult"></div>
+                </div>
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h3 class="card-title">Dernier résumé</h3>
+                    </div>
+                    <div class="text-center mt-2 mb-3">
+                        <button class="btn" id="getLatestSummaryBtn">Récupérer le dernier résumé</button>
+                    </div>
+                    <div id="latestSummaryResult"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- Loading Modal -->
+    <div class="modal" id="loadingModal">
+        <div class="modal-content">
+            <div class="text-center">
+                <div><i class="fas fa-spinner fa-spin fa-3x" style="color: var(--secondary);"></i></div>
+                <h3 class="mt-3">Traitement en cours...</h3>
+                <p>Veuillez patienter pendant que nous traitons votre demande.</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
